@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: chassis-resource-platform
+    runtime: python
+    rootDirectory: src/api
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --timeout 120 --workers 1 --access-logfile - app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WX_APP_ID
+        value: your_wechat_app_id_here
+      - key: WX_APP_SECRET
+        value: your_wechat_app_secret_here
+      - key: CACHE_TTL_SECONDS
+        value: "300"
+      - key: MAX_CACHE_SIZE
+        value: "100"
+      - key: JWT_EXPIRATION_HOURS
+        value: "24"
+    autoDeploy: true
